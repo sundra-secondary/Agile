@@ -1,0 +1,39 @@
+<%- include('partials/head') %>
+<main class="profile-shell">
+  <div class="profile-heading">
+    <a class="text-link" href="/dashboard">← Dashboard</a>
+    <p class="eyebrow">MY PROFILE</p>
+    <h1>Account settings</h1>
+    <p>Update your details, photo, or password.</p>
+  </div>
+  <section class="profile-card" aria-labelledby="details-heading">
+    <h2 id="details-heading">Personal details</h2>
+    <form data-profile-form enctype="multipart/form-data">
+      <div class="profile-photo-row">
+        <button class="profile-photo-picker" type="button" data-photo-trigger aria-label="Change profile photo" aria-describedby="photo-help">
+          <% if (user.photo) { %><img class="profile-photo" data-profile-photo src="<%= user.photo %>" alt=""><% } else { %><span class="profile-photo profile-photo-fallback" data-profile-photo><%= user.firstName.charAt(0).toUpperCase() %></span><% } %>
+          <span class="photo-edit-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 6.5 8.4 4h7.2L17 6.5h2.3A1.7 1.7 0 0 1 21 8.2v9.1a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.3V8.2a1.7 1.7 0 0 1 1.7-1.7H7Z"/><circle cx="12" cy="12.5" r="3.2"/></svg></span>
+        </button>
+        <input type="file" name="photo" accept="image/png,image/jpeg,image/webp" hidden>
+        <div class="photo-help"><strong>Profile photo</strong><small id="photo-help" data-photo-status>Click your photo to change it. JPEG, PNG, or WebP; maximum 2 MB.</small></div>
+      </div>
+      <div class="form-row"><label>First name<input name="firstName" value="<%= user.firstName %>" maxlength="60" required></label><label>Last name<input name="lastName" value="<%= user.lastName %>" maxlength="60" required></label></div>
+      <label>Email address<input type="email" name="email" value="<%= user.email %>" required></label>
+      <p class="profile-role">Account type: <strong><%= user.role %></strong></p>
+      <button class="primary-button" type="submit">Save details</button>
+    </form>
+  </section>
+  <section class="profile-card" aria-labelledby="password-heading">
+    <h2 id="password-heading">Change password</h2>
+    <form data-password-form>
+      <label>Current password<input type="password" name="passwordCurrent" autocomplete="current-password" required></label>
+      <label>New password<input type="password" name="password" autocomplete="new-password" minlength="8" required></label>
+      <label>Confirm new password<input type="password" name="passwordConfirm" autocomplete="new-password" minlength="8" required></label>
+      <button class="primary-button" type="submit">Save password</button>
+    </form>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.20.0/axios.min.js" defer></script>
+<script src="/js/alert.js" defer></script>
+<script src="/js/profile.js" defer></script>
+<%- include('partials/foot') %>

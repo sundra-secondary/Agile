@@ -1,11 +1,43 @@
 <%- include('partials/head') %>
-<main class="single-page">
-  <div class="dashboard-card">
-    <p class="eyebrow">YOUR ACCOUNT</p>
-    <h1>Welcome, <%= user.firstName %>.</h1>
-    <p>You are signed in as a <strong><%= user.role %></strong>.</p>
-    <p class="muted">Your account has been created. More ePharmacist services will be added in later sprints.</p>
-    <form action="/logout" method="post"><button class="primary-button" type="submit">Sign out <span aria-hidden="true">→</span></button></form>
-  </div>
+<main class="dashboard-page" data-dashboard data-authenticated="<%= user ? 'true' : 'false' %>" data-user-id="<%= user ? user.id : '' %>" data-first-name="<%= user ? user.firstName : '' %>" data-role="<%= user ? user.role : '' %>">
+  <section class="dashboard-hero" aria-label="Welcome">
+    <div class="dashboard-card">
+      <% if (user) { %>
+        <p class="eyebrow">YOUR ACCOUNT</p>
+        <h1>Welcome, <%= user.firstName %>.</h1>
+        <p class="hero-lead">A thoughtful space for your care journey.</p>
+        <p class="account-pill"><span class="status-dot" aria-hidden="true"></span> Signed in as <strong><%= user.role %></strong></p>
+        <p class="muted">Your profile is ready whenever you need it. Open it from the icon in the top right.</p>
+        <form action="/logout" method="post" data-logout>
+          <button class="secondary-button" type="submit">Sign out <span aria-hidden="true">↗</span></button>
+        </form>
+      <% } else { %>
+        <p class="eyebrow">WELCOME TO EPHARMACIST</p>
+        <h1>Your care starts here.</h1>
+        <p class="hero-lead">A clearer way to stay close to what matters.</p>
+        <p class="muted">Create a space for your care, or sign in to continue where you left off.</p>
+        <div class="hero-actions"><a class="primary-button button-link" href="/signup">Create an account <span aria-hidden="true">↗</span></a><a class="text-link" href="/login">Sign in</a></div>
+      <% } %>
+    </div>
+    <div class="dashboard-art" aria-hidden="true"><div class="art-orbit art-orbit-one"></div><div class="art-orbit art-orbit-two"></div><div class="art-core"><span class="art-cross">+</span></div><div class="art-caption">CARE, MADE CLEARER <span>✦</span></div></div>
+  </section>
+  <section class="news-section" aria-labelledby="news-heading">
+    <div class="news-heading"><div><p class="eyebrow">THE JOURNAL</p><h2 id="news-heading">Health news</h2><p>Useful updates, written with care.</p></div><div><% if (user && user.role === 'sme') { %><a class="header-signup" href="/news/new">Publish news <span aria-hidden="true">↗</span></a><% } %></div></div>
+    <p class="news-status" data-news-status role="status">Loading news...</p>
+    <div class="news-grid" data-news-feed></div>
+  </section>
+  <template id="news-card-template">
+    <article class="news-card">
+      <img data-news-image alt="News cover">
+      <div class="news-card-body">
+        <p class="news-meta"><time data-news-date></time><span data-news-author></span></p>
+        <h3 data-news-title></h3>
+        <p data-news-description></p>
+        <details><summary>Read story</summary><p data-news-content></p></details>
+      </div>
+    </article>
+  </template>
 </main>
+<script src="/js/alert.js" defer></script>
+<script src="/js/dashboard.js" defer></script>
 <%- include('partials/foot') %>

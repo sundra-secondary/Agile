@@ -3,11 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
   <title><%= title %> | ePharmacist</title>
   <link rel="stylesheet" href="/styles.css">
+  <% if (typeof editorStyles !== 'undefined' && editorStyles) { %><link rel="stylesheet" href="/news-editor.css"><% } %>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="/" aria-label="ePharmacist home"><span class="brand-mark">✚</span> ePharmacist</a>
-    <span class="header-caption">Care that keeps up with you</span>
+    <a class="brand" href="/dashboard" aria-label="ePharmacist home"><span class="brand-mark" aria-hidden="true">+</span><span>ePharmacist</span></a>
+    <nav class="header-actions" aria-label="Account">
+      <% if (typeof user !== 'undefined' && user) { %>
+        <a class="header-profile" href="/me" aria-label="My profile" title="My profile" <% if (typeof title !== 'undefined' && title === 'My profile') { %>aria-current="page"<% } %>>
+          <% if (user.photo) { %><img src="<%= user.photo %>" alt=""><% } else { %><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.5-4 3.2-6 7.5-6s7 2 7.5 6"/></svg><% } %>
+        </a>
+      <% } else { %>
+        <a class="header-link" href="/login">Sign in</a>
+        <a class="header-signup" href="/signup">Get started <span aria-hidden="true">↗</span></a>
+      <% } %>
+    </nav>
   </header>
