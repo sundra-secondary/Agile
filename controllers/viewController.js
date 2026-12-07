@@ -16,4 +16,8 @@ function profile(req, res) {
   return res.render('profile', { title: 'My profile', user: req.user });
 }
 
-module.exports = { signupPage, loginPage, dashboard, profile };
+function newsEditor(req, res) {
+  return res.render('news-editor', { title: 'Publish news', user: req.user });
+}
+
+module.exports = { signupPage, loginPage, dashboard, profile, newsEditor };

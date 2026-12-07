@@ -1,0 +1,33 @@
+.news-editor .profile-card textarea {
+  display: block;
+  width: 100%;
+  min-height: 180px;
+  margin-top: 7px;
+  padding: 12px 13px;
+  border: 1px solid #d6e1de;
+  border-radius: 9px;
+  resize: vertical;
+}
+
+.news-editor .profile-preview {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #d6e1de;
+}
+
+.news-editor .profile-preview[hidden] { display: none; }
+.news-editor .profile-preview .news-card { max-width: 600px; }
+.news-editor .preview-content { white-space: pre-wrap; }
+.news-editor .profile-preview-actions { display: flex; gap: 12px; margin-top: 20px; }
+.news-editor .profile-preview-actions button { min-height: 44px; padding: 0 18px; }
+.news-editor .profile-preview-actions .secondary-button {
+  border: 1px solid #d6e1de;
+  border-radius: 9px;
+  background: #fff;
+  color: #173c39;
+  font-weight: 700;
+}
+
+@media (max-width: 500px) {
+  .news-editor .profile-preview-actions { flex-direction: column; }
+}

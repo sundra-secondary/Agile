@@ -1,0 +1,33 @@
+<%- include('partials/head', { editorStyles: true }) %>
+<main class="profile-shell news-editor">
+  <div class="profile-heading">
+    <a class="text-link" href="/dashboard">← Dashboard</a>
+    <p class="eyebrow">SME NEWS</p>
+    <h1>Publish news</h1>
+    <p>Write an update for everyone who visits the health news feed.</p>
+  </div>
+  <section class="profile-card" aria-labelledby="news-form-heading">
+    <h2 id="news-form-heading">New article</h2>
+    <form data-news-form>
+      <label>Title<input name="title" maxlength="120" required></label>
+      <label>Short description<input name="description" minlength="10" maxlength="40" required><small>10 to 40 characters. Shown on the news card.</small></label>
+      <label>Article<textarea name="content" rows="9" required></textarea></label>
+      <label>Cover image URL<input name="imageCover" value="/images/news-default.svg" required><small>Use a web image URL or the supplied default cover.</small></label>
+      <button class="primary-button" type="submit">Preview article</button>
+    </form>
+    <div class="profile-preview" data-news-preview hidden>
+      <h3>Review before publishing</h3>
+      <article class="news-card">
+        <img data-preview-image alt="News cover preview">
+        <div class="news-card-body"><p class="news-meta">By <%= user.firstName %> <%= user.lastName %></p><h3 data-preview-title></h3><p data-preview-description></p><p data-preview-content class="preview-content"></p></div>
+      </article>
+      <div class="profile-preview-actions">
+        <button class="secondary-button" type="button" data-edit-news>Edit article</button>
+        <button class="primary-button" type="button" data-publish-news>Publish now</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/js/alert.js" defer></script>
+<script src="/js/news-editor.js" defer></script>
+<%- include('partials/foot') %>

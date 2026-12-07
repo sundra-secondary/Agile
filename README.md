@@ -68,7 +68,7 @@ Import `api-collections/E-Pharmacist Users.postman_collection.json` from the Thu
 
 Signup requires `firstName`, `lastName`, `email`, `role` (`patient` or `caregiver`), `password` (at least eight characters), and matching `passwordConfirm`. A password update requires both password fields. Passwords are hashed with bcrypt before storage; `passwordConfirm` is discarded and neither field appears in API responses. The user CRUD routes require `Authorization: Bearer <token>` or the JWT cookie. Invalid input returns 400, invalid credentials or token 401, duplicate email 409, and a missing user 404.
 
-The dashboard, signup, and login pages remain available at `/dashboard`, `/signup`, and `/login`. The dashboard shows a guest view until a user signs in. The signup and login pages send Axios requests to the JSON API and show success or error alerts. After success, the browser stores only the account ID, first name, and role in a display cookie; server-verified authentication determines the dashboard state. The JWT stays in an HTTP-only, SameSite Lax cookie and is marked Secure in production. The Sign out button calls the logout API and clears both cookies. `JWT_EXPIRES_IN` defaults to `90d`; `JWT_COOKIE_EXPIRES_IN` defaults to 90 days.
+The home page opens the public dashboard at `/dashboard`; signup and login remain available at `/signup` and `/login`. The dashboard shows a guest view until a user signs in. The signup and login pages send Axios requests to the JSON API and show success or error alerts. After success, the browser stores only the account ID, first name, and role in a display cookie; server-verified authentication determines the dashboard state. The JWT stays in an HTTP-only, SameSite Lax cookie and is marked Secure in production. The Sign out button calls the logout API and clears both cookies. `JWT_EXPIRES_IN` defaults to `90d`; `JWT_COOKIE_EXPIRES_IN` defaults to 90 days.
 
 The `/me` page requires a verified login. Its Axios forms update only the signed-in user's account. Profile images are checked by file signature, stored under `public/uploads/users/`, and excluded from Git; the image URL is saved on the user document. Password changes require the current password and hash the new password before storage.
 
@@ -76,7 +76,7 @@ The app has a small account dashboard for checking the signed-in role. Pharmacis
 
 ## Practical 8 news feeds
 
-Sprint II work is on `sprint-2-branch`. The `News` model stores a title, short description, content, cover-image URL, publication state/date, and a reference to its SME author. The dashboard loads published news from the public JSON API with Axios, so guests can read it too. Drafts are hidden from public reads.
+Sprint II work is on `sprint-2-branch`. The `News` model stores a title, short description, content, cover-image URL, publication state/date, and a reference to its SME author. The dashboard loads published news from the public JSON API, so guests can read it too. Drafts are hidden from public reads.
 
 | Method | Path | Access |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ Sprint II work is on `sprint-2-branch`. The `News` model stores a title, short d
 | POST | `/api/v1/newsFeeds` | Signed-in SME only |
 | PATCH, DELETE | `/api/v1/newsFeeds/:id` | SME author only |
 
-Public signup still allows only patient and caregiver accounts. To make a local demo editor, set `SME_EMAIL` and `SME_PASSWORD` (at least eight characters) in ignored `.env` and run `npm run seed:sme` once. The script creates a bcrypt-hashed SME account and rejects an email already in use. Log in as that account and use its token with `api-collections/E-Pharmacist News.postman_collection.json` in Thunder Client. A sample cover is available at `/images/news-default.svg`. The news author is taken from the verified token, not from client JSON.
+Public signup still allows only patient and caregiver accounts. To make a local demo editor, set `SME_EMAIL` and `SME_PASSWORD` (at least eight characters) in ignored `.env` and run `npm run seed:sme` once. The script creates a bcrypt-hashed SME account and rejects an email already in use. Sign in with that account, open the dashboard, and select **Publish news** beside the health news heading. Enter a title, a 10–40 character description, article text, and a cover image URL; preview the article, then select **Publish now**. It appears in the public dashboard feed immediately. The default cover is `/images/news-default.svg`. The news author is taken from the verified account. The API can also be used with `api-collections/E-Pharmacist News.postman_collection.json` in Thunder Client.
 
 ## Practical 9 / Lab 10 news QA
 

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title %> | ePharmacist</title>
   <link rel="stylesheet" href="/styles.css">
+  <% if (typeof editorStyles !== 'undefined' && editorStyles) { %><link rel="stylesheet" href="/news-editor.css"><% } %>
 </head>
 <body>
   <header class="site-header">

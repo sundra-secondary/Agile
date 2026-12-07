@@ -26,6 +26,26 @@ beforeEach(() => {
 });
 
 describe('news HTTP routes', () => {
+  test('home opens the public news dashboard', async () => {
+    const home = await request(app).get('/');
+    expect(home.status).toBe(302);
+    expect(home.headers.location).toBe('/dashboard');
+    const dashboard = await request(app).get('/dashboard');
+    expect(dashboard.status).toBe(200);
+    expect(dashboard.text).toContain('data-news-feed');
+  });
+
+  test('news editor is available only to signed-in SMEs', async () => {
+    const guest = await request(app).get('/news/new');
+    expect(guest.status).toBe(302);
+    expect(guest.headers.location).toBe('/login');
+    expect((await request(app).get('/news/new').set(auth(ids.patient))).status).toBe(403);
+    const editor = await request(app).get('/news/new').set(auth(ids.author));
+    expect(editor.status).toBe(200);
+    expect(editor.text).toContain('data-news-form');
+    expect(editor.text).toContain('Publish now');
+  });
+
   test('guests list published news', async () => {
     News.find.mockReturnValue({ sort: jest.fn().mockReturnValue(populated([item()])) });
     const res = await request(app).get(base);

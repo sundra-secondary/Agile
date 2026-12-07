@@ -19,7 +19,7 @@
     <% } %>
   </div>
   <section class="news-section" aria-labelledby="news-heading">
-    <div class="news-heading"><div><p class="eyebrow">SPRINT II</p><h2 id="news-heading">Health news</h2></div><p>Updates from our subject matter experts.</p></div>
+    <div class="news-heading"><div><p class="eyebrow">SPRINT II</p><h2 id="news-heading">Health news</h2></div><div><p>Updates from our subject matter experts.</p><% if (user && user.role === 'sme') { %><a class="header-signup" href="/news/new">Publish news</a><% } %></div></div>
     <p class="news-status" data-news-status role="status">Loading news...</p>
     <div class="news-grid" data-news-feed></div>
   </section>
@@ -35,7 +35,6 @@
     </article>
   </template>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.20.0/axios.min.js" defer></script>
 <script src="/js/alert.js" defer></script>
 <script src="/js/dashboard.js" defer></script>
 <%- include('partials/foot') %>
